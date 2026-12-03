@@ -75,7 +75,11 @@ class EventListener implements IEventListener {
 		}
 
 		$principal = explode('/', $calendarData['principaluri']);
-		$owner = array_pop($principal);
+		[, $type, $owner] = $principal;
+		if ($type !== 'users') {
+			// e.g. calendar-resources
+			return;
+		}
 
 		$currentUser = $this->userSession->getUser();
 		if ($currentUser instanceof IUser) {
