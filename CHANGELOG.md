@@ -6,6 +6,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.10.1 – 2026-12-03
+### Fixed
+- Fix compatibility with calendar_resource_management
+
 ## 2.10.0 – 2026-08-29
 ### Added
 - ✨ Add support for Nextcloud 35
