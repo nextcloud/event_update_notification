@@ -1,13 +1,13 @@
 OC.L10N.register(
     "event_update_notification",
     {
-    "Calendar event update notifications" : "Kalender aanpassing melding",
+    "Calendar event update notifications" : "Meldingen bij wijzigingen in agenda-afspraken",
     "{actor} created {event} in {calendar}" : "{actor} heeft {event} in {calendar} gemaakt",
     "{actor} deleted {event} from {calendar}" : "{actor} heeft {event} uit {calendar} verwijderd",
     "{actor} updated {event} in {calendar}" : "{actor} heeft {event} in {calendar} aangepast",
-    "Busy" : "Bezig",
-    "Personal" : "Persoonlijke",
+    "Busy" : "Bezet",
+    "Personal" : "Persoonlijk",
     "Notifications for calendar event updates" : "Meldingen voor aanpassingen van agenda-afspraken",
-    "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Ontvang een melding als er een gebeurtenis in een gedeelde agenda is toegevoegd, aangepast of verwijderd."
+    "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Ontvang een melding als er een afspraak in een gedeelde agenda is toegevoegd, aangepast of verwijderd."
 },
 "nplurals=2; plural=(n != 1);");
