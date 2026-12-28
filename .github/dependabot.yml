@@ -5,7 +5,6 @@ updates:
     - "/"
     - "/tests/Integration"
     - "/vendor-bin/csfixer"
-    - "/vendor-bin/nextcloud-ocp"
     - "/vendor-bin/psalm"
     - "/vendor-bin/rector"
   schedule:
