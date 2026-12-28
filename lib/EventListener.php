@@ -9,10 +9,13 @@ declare(strict_types=1);
 namespace OCA\EventUpdateNotification;
 
 use OCA\DAV\CalDAV\CalDavBackend;
+use OCA\EventUpdateNotification\Settings\Personal;
 use OCP\Calendar\Events\CalendarObjectCreatedEvent;
 use OCP\Calendar\Events\CalendarObjectDeletedEvent;
 use OCP\Calendar\Events\CalendarObjectMovedToTrashEvent;
 use OCP\Calendar\Events\CalendarObjectUpdatedEvent;
+use OCP\Config\IUserConfig;
+use OCP\Config\ValueType;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\IGroup;
@@ -32,6 +35,7 @@ class EventListener implements IEventListener {
 		protected INotificationManager $notificationManager,
 		protected IGroupManager $groupManager,
 		protected IUserSession $userSession,
+		protected IUserConfig $userConfig,
 	) {
 	}
 
@@ -115,6 +119,7 @@ class EventListener implements IEventListener {
 			]);
 
 		$users = $this->getUsersForShares($shares, $owner, (int)$calendarData['id']);
+		$users = $this->filterUsersByPreferences($users, (int)$calendarData['id']);
 
 		foreach ($users as $user) {
 			if ($user === $currentUser) {
@@ -225,6 +230,23 @@ class EventListener implements IEventListener {
 		$users = array_diff($users, $usersToRemove);
 
 		return $users;
+	}
+
+	/**
+	 * Remove users that disabled the notifications or muted the calendar
+	 *
+	 * @param string[] $users
+	 * @return string[]
+	 */
+	protected function filterUsersByPreferences(array $users, int $calendarId): array {
+		$users = array_values($users);
+		$enabled = $this->userConfig->getValuesByUsers(Personal::APP_ID, Personal::CONFIG_ENABLED, ValueType::BOOL, $users);
+		$muted = $this->userConfig->getValuesByUsers(Personal::APP_ID, Personal::CONFIG_MUTED_CALENDARS, ValueType::ARRAY, $users);
+
+		return array_filter($users, static function (string $user) use ($enabled, $muted, $calendarId): bool {
+			return ($enabled[$user] ?? true) === true
+				&& !in_array((string)$calendarId, (array)($muted[$user] ?? []), true);
+		});
 	}
 
 	/**

@@ -54,3 +54,49 @@ Feature: notifications
     Then user "test2" has the following notifications
       | subject                    |
       | test1 created Busy in team |
+
+  Scenario: Muted calendars do not trigger notifications
+    Given user "test1" creates calendar "other"
+    And user "test1" shares calendar "team" with user "test2"
+    And user "test1" shares calendar "other" with user "test2"
+    And user "test2" mutes calendar "team (test1)"
+    When user "test1" creates upcoming event "Party" in calendar "team" of "test1"
+    And user "test1" creates upcoming event "Lunch" in calendar "other" of "test1"
+    Then user "test2" has the following notifications
+      | subject                      |
+      | test1 created Lunch in other |
+
+  Scenario: Calendars shared after muting another one notify by default
+    Given user "test1" shares calendar "team" with user "test2"
+    And user "test2" mutes calendar "team (test1)"
+    And user "test1" creates calendar "other"
+    And user "test1" shares calendar "other" with user "test2"
+    When user "test1" creates upcoming event "Lunch" in calendar "other" of "test1"
+    Then user "test2" has the following calendar settings
+      | calendar      | notify |
+      | team (test1)  | no     |
+      | other (test1) | yes    |
+    And user "test2" has the following notifications
+      | subject                      |
+      | test1 created Lunch in other |
+
+  Scenario: Owners can mute their own calendar
+    Given user "test1" shares calendar "team" with user "test2"
+    And user "test1" mutes calendar "team"
+    When user "test2" creates upcoming event "Party" in calendar "team" of "test1"
+    Then user "test1" has no notifications
+
+  Scenario: Users can disable all notifications
+    Given user "test1" shares calendar "team" with user "test2"
+    And user "test2" disables event update notifications
+    When user "test1" creates upcoming event "Party" in calendar "team" of "test1"
+    Then user "test2" has no notifications
+
+  Scenario: Users can enable the notifications again
+    Given user "test1" shares calendar "team" with user "test2"
+    And user "test2" disables event update notifications
+    And user "test2" enables event update notifications
+    When user "test1" creates upcoming event "Party" in calendar "team" of "test1"
+    Then user "test2" has the following notifications
+      | subject                     |
+      | test1 created Party in team |

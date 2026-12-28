@@ -13,6 +13,12 @@ namespace OCA\DAV\CalDAV {
 		public const CLASSIFICATION_PUBLIC = 0;
 		public const CLASSIFICATION_PRIVATE = 1;
 		public const CLASSIFICATION_CONFIDENTIAL = 2;
+
+		/**
+		 * @return list<array<string, mixed>>
+		 */
+		public function getCalendarsForUser(string $principalUri): array {
+		}
 	}
 }
 
