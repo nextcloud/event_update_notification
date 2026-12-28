@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 name: Checkout dependency apps
-description: Checks out and installs notifications next to the app under test
+description: Checks out and installs notifications and circles next to the app under test
 
 inputs:
   ref:
-    description: Branch of the notifications app matching the server under test
+    description: Branch of the dependency apps matching the server under test
     required: true
 
 runs:
@@ -25,3 +25,11 @@ runs:
       with:
         working-directory: apps/notifications
         composer-options: --no-dev
+
+    - name: Checkout app (circles)
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        path: apps/circles
+        repository: nextcloud/circles
+        ref: ${{ inputs.ref }}

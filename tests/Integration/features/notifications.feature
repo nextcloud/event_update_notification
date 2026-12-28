@@ -34,6 +34,15 @@ Feature: notifications
       | subject                     |
       | test1 created Party in team |
 
+  Scenario: Members of a team the calendar is shared with are notified
+    Given user "test1" creates team "team-circle"
+    And user "test2" is member of team "team-circle"
+    And user "test1" shares calendar "team" with team "team-circle"
+    When user "test1" creates upcoming event "Party" in calendar "team" of "test1"
+    Then user "test2" has the following notifications
+      | subject                     |
+      | test1 created Party in team |
+
   Scenario: Users without access to the calendar are not notified
     When user "test1" creates upcoming event "Party" in calendar "team" of "test1"
     Then user "test2" has no notifications

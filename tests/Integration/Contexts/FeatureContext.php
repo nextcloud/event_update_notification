@@ -27,6 +27,8 @@ class FeatureContext implements Context {
 	protected array $createdUsers = [];
 	/** @var string[] */
 	protected array $createdGroups = [];
+	/** @var array<string, array{id: string, owner: string}> */
+	protected array $createdTeams = [];
 
 	public function __construct() {
 		$this->baseUrl = getenv('TEST_SERVER_URL');
@@ -55,15 +57,38 @@ class FeatureContext implements Context {
 		$this->assertStatus($response, 200);
 	}
 
+	#[Given('/^user "([^"]*)" creates team "([^"]*)"$/')]
+	public function createTeam(string $user, string $team): void {
+		$response = $this->sendOcs($user, 'POST', '/apps/circles/circles', ['name' => $team]);
+		$this->assertStatus($response, 200);
+		$this->createdTeams[$team] = [
+			'id' => json_decode((string)$response->getBody(), true)['ocs']['data']['id'],
+			'owner' => $user,
+		];
+	}
+
+	#[Given('/^user "([^"]*)" is member of team "([^"]*)"$/')]
+	public function addUserToTeam(string $user, string $team): void {
+		$response = $this->sendOcs($this->createdTeams[$team]['owner'], 'POST', '/apps/circles/circles/' . $this->createdTeams[$team]['id'] . '/members', [
+			'userId' => $user,
+			// \OCA\Circles\Model\Member::TYPE_USER
+			'type' => 1,
+		]);
+		$this->assertStatus($response, 200);
+	}
+
 	#[AfterScenario]
 	public function cleanUp(): void {
+		foreach ($this->createdTeams as $team) {
+			$this->sendOcs($team['owner'], 'DELETE', '/apps/circles/circles/' . $team['id']);
+		}
 		foreach ($this->createdUsers as $user) {
 			$this->sendOcs('admin', 'DELETE', '/cloud/users/' . $user);
 		}
 		foreach ($this->createdGroups as $group) {
 			$this->sendOcs('admin', 'DELETE', '/cloud/groups/' . $group);
 		}
-		$this->createdUsers = $this->createdGroups = [];
+		$this->createdUsers = $this->createdGroups = $this->createdTeams = [];
 	}
 
 	#[Given('/^user "([^"]*)" creates calendar "([^"]*)"$/')]
@@ -77,11 +102,15 @@ class FeatureContext implements Context {
 		$this->assertStatus($response, 201);
 	}
 
-	#[Given('/^user "([^"]*)" shares calendar "([^"]*)" with (user|group) "([^"]*)"$/')]
+	#[Given('/^user "([^"]*)" shares calendar "([^"]*)" with (user|group|team) "([^"]*)"$/')]
 	public function shareCalendar(string $user, string $calendar, string $type, string $sharee): void {
+		$principal = match ($type) {
+			'team' => 'circles/' . $this->createdTeams[$sharee]['id'],
+			default => $type . 's/' . $sharee,
+		};
 		$response = $this->sendDav($user, 'POST', $user . '/' . $calendar,
 			'<o:share xmlns:d="DAV:" xmlns:o="http://owncloud.org/ns"><o:set>'
-			. '<d:href>principal:principals/' . $type . 's/' . $sharee . '</d:href><o:read-write/>'
+			. '<d:href>principal:principals/' . $principal . '</d:href><o:read-write/>'
 			. '</o:set></o:share>'
 		);
 		$this->assertStatus($response, 200);
