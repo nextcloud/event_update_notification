@@ -50,7 +50,7 @@ class EventListener implements IEventListener {
 			$subject = Notifier::SUBJECT_OBJECT_UPDATE;
 		} else {
 			if ($event instanceof CalendarObjectDeletedEvent
-				&& substr($event->getObjectData()['uri'], -12) === '-deleted.ics') {
+				&& str_ends_with($event->getObjectData()['uri'], '-deleted.ics')) {
 				return;
 			}
 			$subject = Notifier::SUBJECT_OBJECT_DELETE;

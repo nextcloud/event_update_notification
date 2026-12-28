@@ -11,6 +11,7 @@ namespace OCA\EventUpdateNotification;
 use OCA\DAV\CalDAV\CalDavBackend;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Utility\ITimeFactory;
+use OCP\Config\IUserConfig;
 use OCP\IConfig;
 use OCP\IDateTimeFormatter;
 use OCP\IL10N;
@@ -42,6 +43,7 @@ class Notifier implements INotifier {
 		protected IAppManager $appManager,
 		protected IConfig $config,
 		protected IDateTimeFormatter $dateTimeFormatter,
+		private readonly IUserConfig $userConfig,
 	) {
 	}
 
@@ -112,7 +114,7 @@ class Notifier implements INotifier {
 
 	public function getUserTimezone(string $userId): \DateTimeZone {
 		return $this->timeFactory->getTimeZone(
-			$this->config->getUserValue(
+			$this->userConfig->getValueString(
 				$userId,
 				'core',
 				'timezone',
@@ -214,9 +216,7 @@ class Notifier implements INotifier {
 	}
 
 	protected function generateUserParameter(string $uid): array {
-		if (!isset($this->userDisplayNames[$uid])) {
-			$this->userDisplayNames[$uid] = $this->getUserDisplayName($uid);
-		}
+		$this->userDisplayNames[$uid] ??= $this->getUserDisplayName($uid);
 
 		return [
 			'type' => 'user',
