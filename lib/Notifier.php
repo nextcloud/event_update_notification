@@ -80,7 +80,7 @@ class Notifier implements INotifier {
 		$params = $notification->getMessageParameters();
 		$start = \DateTime::createFromFormat(\DateTime::ATOM, $params['start']);
 
-		if ($start < $this->timeFactory->getDateTime()) {
+		if ($start === false || $start < $this->timeFactory->getDateTime()) {
 			throw new AlreadyProcessedException();
 		}
 

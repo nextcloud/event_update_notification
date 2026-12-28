@@ -155,27 +155,21 @@ class EventListener implements IEventListener {
 
 	/**
 	 * @param array $objectData
-	 * @return string[]|bool
+	 * @return array{id: string, name: string, type: string, status?: string}|false
 	 */
-	protected function getObjectNameAndType(array $objectData) {
+	protected function getObjectNameAndType(array $objectData): array|false {
 		$vObject = Reader::read($objectData['calendardata']);
-		$component = $componentType = null;
 		foreach ($vObject->getComponents() as $component) {
-			if (\in_array($component->name, ['VEVENT', 'VTODO'])) {
-				$componentType = $component->name;
-				break;
+			if ($component->name === 'VEVENT') {
+				return ['id' => (string)$component->UID, 'name' => (string)$component->SUMMARY, 'type' => 'event'];
+			}
+			if ($component->name === 'VTODO') {
+				return ['id' => (string)$component->UID, 'name' => (string)$component->SUMMARY, 'type' => 'todo', 'status' => (string)$component->STATUS];
 			}
 		}
 
-		if (!$componentType) {
-			// Calendar objects must have a VEVENT or VTODO component
-			return false;
-		}
-
-		if ($componentType === 'VEVENT') {
-			return ['id' => (string)$component->UID, 'name' => (string)$component->SUMMARY, 'type' => 'event'];
-		}
-		return ['id' => (string)$component->UID, 'name' => (string)$component->SUMMARY, 'type' => 'todo', 'status' => (string)$component->STATUS];
+		// Calendar objects must have a VEVENT or VTODO component
+		return false;
 	}
 
 	/**
