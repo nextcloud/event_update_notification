@@ -10,7 +10,7 @@
 	<summary>Receive a notification when an event in a shared calendar was added, modified or deleted.</summary>
 	<description><![CDATA[Receive a notification when an event in a shared calendar was added, modified or deleted.]]></description>
 
-	<version>2.10.1</version>
+	<version>3.0.0-dev.1</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author>Joas Schilling</author>
 
@@ -24,13 +24,13 @@
 	<category>office</category>
 	<category>organization</category>
 
-	<website>https://github.com/nickv-nextcloud/event_update_notification</website>
-	<bugs>https://github.com/nickv-nextcloud/event_update_notification/issues</bugs>
-	<repository>https://github.com/nickv-nextcloud/event_update_notification.git</repository>
+	<website>https://github.com/nextcloud/event_update_notification</website>
+	<bugs>https://github.com/nextcloud/event_update_notification/issues</bugs>
+	<repository>https://github.com/nextcloud/event_update_notification.git</repository>
 
-	<screenshot>https://github.com/nickv-nextcloud/event_update_notification/raw/main/docs/demo.png</screenshot>
+	<screenshot>https://github.com/nextcloud/event_update_notification/raw/main/docs/demo.png</screenshot>
 
 	<dependencies>
-		<nextcloud min-version="33" max-version="35" />
+		<nextcloud min-version="35" max-version="36" />
 	</dependencies>
 </info>
