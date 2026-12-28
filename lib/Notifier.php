@@ -103,6 +103,9 @@ class Notifier implements INotifier {
 
 		$parsedParameters = $this->getParameters($notification);
 		$this->setSubjects($notification, $subject, $parsedParameters);
+		if (isset($parsedParameters['event']['link'])) {
+			$notification->setLink($parsedParameters['event']['link']);
+		}
 
 		return $notification;
 	}
@@ -137,20 +140,23 @@ class Notifier implements INotifier {
 		$parameters = $notification->getSubjectParameters();
 
 		switch ($subject) {
-			case self::SUBJECT_OBJECT_ADD . '_event':
 			case self::SUBJECT_OBJECT_DELETE . '_event':
+				// Deleted events can not be opened anymore
+				unset($parameters['object']['link']);
+				// no break
+			case self::SUBJECT_OBJECT_ADD . '_event':
 			case self::SUBJECT_OBJECT_UPDATE . '_event':
 				return [
 					'actor' => $this->generateUserParameter($parameters['actor']),
 					'calendar' => $this->generateCalendarParameter($parameters['calendar']),
-					'event' => $this->generateObjectParameter($parameters['object']),
+					'event' => $this->generateObjectParameter($parameters['object'], $notification->getUser()),
 				];
 		}
 
 		throw new UnknownNotificationException('Invalid subject');
 	}
 
-	protected function generateObjectParameter(array $eventData): array {
+	protected function generateObjectParameter(array $eventData, string $affectedUser): array {
 		if (!isset($eventData['id'], $eventData['name'])) {
 			throw new UnknownNotificationException(' Invalid data');
 		}
@@ -171,15 +177,17 @@ class Notifier implements INotifier {
 				// The calendar app needs to be manually loaded for the routes to be loaded
 				$this->appManager->loadApp('calendar');
 				$linkData = $eventData['link'];
-				$objectId = base64_encode('/remote.php/dav/calendars/' . $linkData['owner'] . '/' . $linkData['calendar_uri'] . '/' . $linkData['object_uri']);
-				$link = [
-					'view' => 'dayGridMonth',
-					'timeRange' => 'now',
-					'mode' => 'sidebar',
+				$calendarUri = $this->urlencodeLowerHex($linkData['calendar_uri']);
+				if ($affectedUser === $linkData['owner']) {
+					$calendarPath = rawurlencode($linkData['owner']) . '/' . $calendarUri;
+				} else {
+					// Incoming shares are mounted as "<calendar>_shared_by_<owner>" in the sharee's home
+					$calendarPath = rawurlencode($affectedUser) . '/' . $calendarUri . '_shared_by_' . rawurlencode($linkData['owner']);
+				}
+				$objectId = base64_encode($this->url->getWebroot() . '/remote.php/dav/calendars/' . $calendarPath . '/' . $linkData['object_uri']);
+				$params['link'] = $this->url->linkToRouteAbsolute('calendar.view.indexdirect.edit', [
 					'objectId' => $objectId,
-					'recurrenceId' => 'next'
-				];
-				$params['link'] = $this->url->linkToRouteAbsolute('calendar.view.indexview.timerange.edit', $link);
+				]);
 			} catch (\Exception) {
 				// Do nothing
 			}
@@ -223,5 +231,13 @@ class Notifier implements INotifier {
 			return $user->getDisplayName();
 		}
 		return $uid;
+	}
+
+	private function urlencodeLowerHex(string $raw): string {
+		return (string)preg_replace_callback(
+			'/%[0-9A-F]{2}/',
+			static fn (array $matches) => strtolower($matches[0]),
+			urlencode($raw),
+		);
 	}
 }
