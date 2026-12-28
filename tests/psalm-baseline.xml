@@ -1,27 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.3.1@81bda61675df22fc4e5e1ceab1c33f4c61a4830b">
+<files psalm-version="7.48.2@615521ee8bc62e4663d9fb6b3ef5daea28365be6">
   <file src="lib/EventListener.php">
-    <UndefinedClass>
-      <code><![CDATA[CalDavBackend]]></code>
-      <code><![CDATA[CalDavBackend]]></code>
-      <code><![CDATA[CalDavBackend]]></code>
-      <code><![CDATA[Reader]]></code>
-      <code><![CDATA[\OCA\DAV\CalDAV\Sharing\Service]]></code>
-      <code><![CDATA[\Sabre\VObject\Reader]]></code>
-    </UndefinedClass>
-    <UndefinedDocblockClass>
-      <code><![CDATA[$service]]></code>
-      <code><![CDATA[\OCA\DAV\CalDAV\Sharing\Service]]></code>
-      <code><![CDATA[\Sabre\VObject\Recur\MaxInstancesExceededException]]></code>
-      <code><![CDATA[\Sabre\VObject\Recur\MaxInstancesExceededException]]></code>
-      <code><![CDATA[\Sabre\VObject\Recur\NoInstancesException]]></code>
-      <code><![CDATA[\Sabre\VObject\Recur\NoInstancesException]]></code>
-    </UndefinedDocblockClass>
-  </file>
-  <file src="lib/Notifier.php">
-    <UndefinedClass>
-      <code><![CDATA[CalDavBackend]]></code>
-      <code><![CDATA[CalDavBackend]]></code>
-    </UndefinedClass>
+    <UndefinedMagicPropertyFetch>
+      <code><![CDATA[$component->DTSTART]]></code>
+      <code><![CDATA[$component->DTSTART]]></code>
+      <code><![CDATA[$component->UID]]></code>
+      <code><![CDATA[$vObject->VEVENT]]></code>
+    </UndefinedMagicPropertyFetch>
   </file>
 </files>

@@ -22,4 +22,7 @@
 	<extraFiles>
 		<directory name="vendor" />
 	</extraFiles>
+	<stubs>
+		<file name="tests/stubs/oca_dav.php" />
+	</stubs>
 </psalm>
