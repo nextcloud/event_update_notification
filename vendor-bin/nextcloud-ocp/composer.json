@@ -7,6 +7,6 @@
 	},
 	"require-dev": {
 		"nextcloud/ocp": "dev-stable35",
-		"sabre/vobject": "^4.5"
+		"sabre/vobject": "^5.0"
 	}
 }
