@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Checkout dependency apps
+description: Checks out and installs notifications next to the app under test
+
+inputs:
+  ref:
+    description: Branch of the notifications app matching the server under test
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout app (notifications)
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        path: apps/notifications
+        repository: nextcloud/notifications
+        ref: ${{ inputs.ref }}
+
+    - name: Set up dependencies (notifications)
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        working-directory: apps/notifications
+        composer-options: --no-dev

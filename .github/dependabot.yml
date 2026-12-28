@@ -3,6 +3,7 @@ updates:
 - package-ecosystem: composer
   directories:
     - "/"
+    - "/tests/Integration"
     - "/vendor-bin/csfixer"
     - "/vendor-bin/nextcloud-ocp"
     - "/vendor-bin/psalm"
@@ -19,6 +20,22 @@ updates:
     include: "scope"
   versioning-strategy: "increase"
   open-pull-requests-limit: 10
+  labels:
+  - 3. to review
+  - dependencies
+- package-ecosystem: github-actions
+  directories:
+    - "/.github/actions/*"
+  schedule:
+    interval: weekly
+    day: saturday
+    time: "03:00"
+    timezone: Europe/Paris
+  cooldown:
+    default-days: 10
+  commit-message:
+    prefix: "ci"
+    include: "scope"
   labels:
   - 3. to review
   - dependencies

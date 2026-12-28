@@ -58,3 +58,7 @@ nbproject
 /vendor
 /vendor-bin/*/vendor
 /.php-cs-fixer.cache
+
+# Tests - auto-generated files
+/tests/Integration/output
+/tests/Integration/vendor
