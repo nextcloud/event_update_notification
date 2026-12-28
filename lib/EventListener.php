@@ -21,8 +21,10 @@ use OCP\EventDispatcher\IEventListener;
 use OCP\IGroup;
 use OCP\IGroupManager;
 use OCP\IUser;
+use OCP\IUserManager;
 use OCP\IUserSession;
 use OCP\Notification\IManager as INotificationManager;
+use OCP\Teams\ITeamManager;
 use Sabre\VObject\Component\VEvent;
 use Sabre\VObject\Reader;
 use Sabre\VObject\Recur\EventIterator;
@@ -36,6 +38,8 @@ class EventListener implements IEventListener {
 		protected IGroupManager $groupManager,
 		protected IUserSession $userSession,
 		protected IUserConfig $userConfig,
+		protected ITeamManager $teamManager,
+		protected IUserManager $userManager,
 	) {
 	}
 
@@ -187,16 +191,26 @@ class EventListener implements IEventListener {
 	protected function getUsersForShares(array $shares, string $owner, int $calendarId): array {
 		$users = [$owner];
 		$groups = [];
+		$groupAddedUsers = false;
 		foreach ($shares as $share) {
 			$principal = explode('/', $share['{http://owncloud.org/ns}principal']);
 			if ($principal[1] === 'users') {
 				$users[] = $principal[2];
 			} elseif ($principal[1] === 'groups') {
 				$groups[] = $principal[2];
+			} elseif ($principal[1] === 'circles') {
+				// Teams can also contain mail and federated members, which have no local account to notify
+				// TODO: Use ITeamManager::getLocalMembersOfTeam($teamId, null) once Nextcloud 36 is the minimum version
+				foreach (array_keys($this->teamManager->getMembersOfTeam($principal[2], $owner)) as $userId) {
+					$userId = (string)$userId;
+					if ($this->userManager->userExists($userId)) {
+						$groupAddedUsers = true;
+						$users[] = $userId;
+					}
+				}
 			}
 		}
 
-		$groupAddedUsers = false;
 		if (!empty($groups)) {
 			foreach ($groups as $gid) {
 				$group = $this->groupManager->get($gid);

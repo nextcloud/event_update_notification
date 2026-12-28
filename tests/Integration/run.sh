@@ -10,6 +10,7 @@ composer install
 ${ROOT_DIR}/occ app:enable event_update_notification
 ${ROOT_DIR}/occ app:enable notifications
 ${ROOT_DIR}/occ app:enable provisioning_api
+${ROOT_DIR}/occ app:enable circles
 ${ROOT_DIR}/occ app:list | grep notification
 ${ROOT_DIR}/occ app:list | grep provisioning_api
 
