@@ -35,6 +35,7 @@ appstore: clean
 	--exclude=/.tx \
 	--exclude=/tests \
 	--exclude=/vendor \
+	--exclude=/vendor-bin \
 	--exclude=/.git \
 	--exclude=/screenshots \
 	--exclude=/.github \

@@ -56,4 +56,5 @@ nbproject
 # Nextcloud
 /build
 /vendor
+/vendor-bin/*/vendor
 /.php-cs-fixer.cache
