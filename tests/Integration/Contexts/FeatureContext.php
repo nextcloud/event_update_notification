@@ -119,6 +119,67 @@ class FeatureContext implements Context {
 		$this->assertStatus($response, 204);
 	}
 
+	#[Given('/^user "([^"]*)" (enables|disables) event update notifications$/')]
+	public function toggleNotifications(string $user, string $action): void {
+		$this->saveSetting($user, 'notifications_enabled', $action === 'enables' ? 1 : 0);
+	}
+
+	#[Given('/^user "([^"]*)" mutes calendar "([^"]*)"$/')]
+	public function muteCalendar(string $user, string $calendar): void {
+		$field = $this->getCalendarsField($user);
+		$selection = [];
+		foreach ($field['options'] as $option) {
+			$selection[$option['value']] = $option['name'] !== $calendar;
+		}
+		if (!in_array(false, $selection, true)) {
+			throw new \RuntimeException('Calendar ' . $calendar . ' is not offered in the settings: ' . json_encode($field));
+		}
+		$this->saveSetting($user, $field['id'], json_encode($selection));
+	}
+
+	#[Then('/^user "([^"]*)" has the following calendar settings$/')]
+	public function assertCalendarSettings(string $user, TableNode $expected): void {
+		$field = $this->getCalendarsField($user);
+		$selection = json_decode($field['value'], true);
+		$actual = [];
+		foreach ($field['options'] as $option) {
+			$actual[$option['name']] = $selection[$option['value']] ? 'yes' : 'no';
+		}
+
+		foreach ($expected->getHash() as $row) {
+			if (($actual[$row['calendar']] ?? null) !== $row['notify']) {
+				throw new \RuntimeException('Unexpected calendar settings: ' . json_encode($actual));
+			}
+		}
+	}
+
+	protected function getCalendarsField(string $user): array {
+		$response = $this->sendOcs($user, 'GET', '/settings/api/declarative/forms');
+		$this->assertStatus($response, 200);
+
+		foreach (json_decode((string)$response->getBody(), true)['ocs']['data'] as $form) {
+			if ($form['app'] !== 'event_update_notification') {
+				continue;
+			}
+			foreach ($form['fields'] as $field) {
+				if ($field['id'] === 'calendars') {
+					return $field;
+				}
+			}
+		}
+		throw new \RuntimeException('Calendar settings are missing: ' . $response->getBody());
+	}
+
+	protected function saveSetting(string $user, string $field, int|string $value): void {
+		$response = $this->sendOcs($user, 'POST', '/settings/api/declarative/value', [
+			'app' => 'event_update_notification',
+			'formId' => 'event_update_notification',
+			'fieldId' => $field,
+			'value' => $value,
+		]);
+		$this->assertStatus($response, 200);
+	}
+
 	#[Then('/^user "([^"]*)" has the following notifications$/')]
 	#[Then('/^user "([^"]*)" has no notifications$/')]
 	public function assertNotifications(string $user, ?TableNode $expected = null): void {

@@ -10,6 +10,7 @@ namespace OCA\EventUpdateNotification\AppInfo;
 
 use OCA\EventUpdateNotification\EventListener;
 use OCA\EventUpdateNotification\Notifier;
+use OCA\EventUpdateNotification\Settings\Personal;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -31,6 +32,7 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(CalendarObjectUpdatedEvent::class, EventListener::class);
 		$context->registerEventListener(CalendarObjectDeletedEvent::class, EventListener::class);
 		$context->registerEventListener(CalendarObjectMovedToTrashEvent::class, EventListener::class);
+		$context->registerDeclarativeSettings(Personal::class);
 	}
 
 	#[\Override]
