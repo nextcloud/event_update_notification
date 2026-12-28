@@ -51,6 +51,7 @@ appstore: clean
 	--exclude=/composer.lock \
 	--exclude=/Makefile \
 	--exclude=/psalm.xml \
+	--exclude=/rector.php \
 	$(project_dir)/ $(sign_dir)/$(app_name)
 	tar -czf $(build_dir)/$(app_name).tar.gz \
 		-C $(sign_dir) $(app_name)

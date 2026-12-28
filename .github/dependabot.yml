@@ -6,6 +6,7 @@ updates:
     - "/vendor-bin/csfixer"
     - "/vendor-bin/nextcloud-ocp"
     - "/vendor-bin/psalm"
+    - "/vendor-bin/rector"
   schedule:
     interval: weekly
     day: saturday
