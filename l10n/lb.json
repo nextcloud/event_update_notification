@@ -1,4 +1,5 @@
 { "translations": {
-    "Personal" : "Perséinlech"
+    "Personal" : "Perséinlech",
+    "Calendars" : "Kalenneren"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

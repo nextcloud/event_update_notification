@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} {calendar}の{event}を更新しました",
     "Busy" : "ビジー",
     "Personal" : "個人",
+    "Calendars" : "カレンダー",
     "Notifications for calendar event updates" : "カレンダーイベントの更新に関する通知",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "共有カレンダーの予定が追加、変更、または削除されたときに通知を受け取ります。"
 },

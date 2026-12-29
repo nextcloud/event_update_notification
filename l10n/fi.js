@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} päivitti tapahtumaa {event} kalenterissa {calendar}",
     "Busy" : "Varattu",
     "Personal" : "Henkilökohtainen",
+    "Calendars" : "Kalenterit",
     "Notifications for calendar event updates" : "Ilmoitukset kalenteripäivityksistä",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Vastaanota ilmoitus, kun jaettuun kalenteriin lisätään tapahtuma, tapahtumaa muokataan tai tapahtuma poistetaan."
 },

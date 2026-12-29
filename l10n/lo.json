@@ -1,5 +1,6 @@
 { "translations": {
     "Busy" : "Busy",
-    "Personal" : "ສ່ວນບຸກຄົນ"
+    "Personal" : "ສ່ວນບຸກຄົນ",
+    "Calendars" : "ປະຕິທິນ"
 },"pluralForm" :"nplurals=1; plural=0;"
 }

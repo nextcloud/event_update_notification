@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} opdaterede {event} i {calendar}",
     "Busy" : "Optaget",
     "Personal" : "Personlig",
+    "Calendars" : "Kalendere",
     "Notifications for calendar event updates" : "Notifikationer om ændringer i kalenderbegivenheder",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Få besked, når der tilføjes, ændres eller slettes en begivenhed i en delt kalender."
 },

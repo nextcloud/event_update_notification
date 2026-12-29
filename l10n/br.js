@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} en deus adnevezaet {event} war {calendar}",
     "Busy" : "O labourat",
     "Personal" : "Personel",
+    "Calendars" : "Deiziataerioù",
     "Notifications for calendar event updates" : "Kemenadenn evit adnevezadennoù an deizataer",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Recevit un adnevesadenn pa vez ouzhpennet, cheñchet pe lemmet un darvout e barzh an deizataer rannet."
 },

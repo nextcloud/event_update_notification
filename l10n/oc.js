@@ -6,6 +6,7 @@ OC.L10N.register(
     "{actor} deleted {event} from {calendar}" : "{actor} suprimèt {event} a partir de {calendar}",
     "{actor} updated {event} in {calendar}" : "{actor} actualizèt {event} dins {calendar}",
     "Busy" : "Ocupat",
-    "Personal" : "Personal"
+    "Personal" : "Personal",
+    "Calendars" : "Calendièrs"
 },
 "nplurals=2; plural=(n > 1);");

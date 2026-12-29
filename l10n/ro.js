@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} a actualizat {event} în {calendar}",
     "Busy" : "Ocupat",
     "Personal" : "Personal",
+    "Calendars" : "Calendare",
     "Notifications for calendar event updates" : "Notificări pentru actualizările evenimentelor din calendar",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Primește o notificare când un eveniment dintr-un calendar partajat a fost adăugat, modificat sau șters."
 },

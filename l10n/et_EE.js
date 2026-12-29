@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "„{actor}“ uuendas „{event}“ sündmust „{calendar}“ kalendris",
     "Busy" : "Hõivatud",
     "Personal" : "Isiklik",
+    "Calendars" : "Kalendrid",
     "Notifications for calendar event updates" : "Teavitused kalendrisündmuste uuenduste puhul",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Sa saad teavituse, kui jagatud kalendrisse lisandub uus sündmus või olemasolevat muudetakse või kustutatakse."
 },

@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} atjaunoja {event} iekš {calendar}",
     "Busy" : "Aizņemts",
     "Personal" : "Personīgs",
+    "Calendars" : "Kalendāri",
     "Notifications for calendar event updates" : "Paziņojumi par kalendāra notikumu atjauninājumiem",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Saņem paziņojumu kad kalendāra notikums koplietotā kalendārā tiek pievienots, mainīts vai izdzēsts."
 },

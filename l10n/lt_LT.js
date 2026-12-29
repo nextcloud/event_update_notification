@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} kalendoriuje {calendar} atnaujino įvykį {event}",
     "Busy" : "Užimta",
     "Personal" : "Asmeniniai",
+    "Calendars" : "Kalendoriai",
     "Notifications for calendar event updates" : "Pranešimai apie kalendoriaus įvykių atnaujinimus",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Gauti pranešimą, kai bendrinamame kalendoriuje buvo pridėtas, modifikuotas ar ištrintas įvykis."
 },

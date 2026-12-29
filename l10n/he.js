@@ -7,6 +7,8 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{event} עודכן על ידי {actor} ב{calendar}",
     "Busy" : "עסוק",
     "Personal" : "אישי",
+    "Calendar event updates" : "עדכוני אירועים ביומן",
+    "Calendars" : "לוחות שנה",
     "Notifications for calendar event updates" : "התראות על עדכונים של אירועים ביומן",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "קבלת התראה כאשר נוסף, נערך או נמחק אירוע ביומן משותף."
 },

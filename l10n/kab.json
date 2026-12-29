@@ -1,5 +1,6 @@
 { "translations": {
     "Busy" : "Ur yestuf ara",
-    "Personal" : "Udmawan"
+    "Personal" : "Udmawan",
+    "Calendars" : "Iwitayen"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

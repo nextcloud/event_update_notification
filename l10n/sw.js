@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor}amesasisha{event}katika{calendar}",
     "Busy" : "Bize",
     "Personal" : "Binafsi",
+    "Calendars" : "Kalenda",
     "Notifications for calendar event updates" : "Arifa za masasisho ya matukio ya kalenda",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Pokea arifa wakati tukio katika kalenda iliyoshirikiwa liliongezwa, kurekebishwa au kufutwa."
 },

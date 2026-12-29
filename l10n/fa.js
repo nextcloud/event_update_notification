@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} رویداد {event} را در {calendar} به‌روزرسانی کرد",
     "Busy" : "مشغول",
     "Personal" : "شخصی",
+    "Calendars" : "تقویم‌ها",
     "Notifications for calendar event updates" : "اعلان‌های به‌روزرسانی رویداد تقویم",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "هنگامی که رویدادی در تقویم اشتراکی اضافه، تغییر یا حذف می‌شود، یک اعلان دریافت کنید"
 },

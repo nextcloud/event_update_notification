@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} heeft {event} in {calendar} bijgewerkt",
     "Busy" : "Bezet",
     "Personal" : "Persoonlijk",
+    "Calendars" : "Agenda's",
     "Notifications for calendar event updates" : "Meldingen voor aanpassingen van agenda-afspraken",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Ontvang een melding als er een afspraak in een gedeelde agenda is toegevoegd, aangepast of verwijderd."
 },

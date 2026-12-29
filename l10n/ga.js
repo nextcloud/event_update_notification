@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "Nuashonraigh {actor} {event} i {calendar}",
     "Busy" : "Gnóthach",
     "Personal" : "Pearsanta",
+    "Calendars" : "Féilirí",
     "Notifications for calendar event updates" : "Fógraí le haghaidh nuashonruithe imeachtaí féilire",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Faigh fógra nuair a cuireadh imeacht i bhféilire roinnte leis, nuair a athraíodh nó nuair a scriosadh é."
 },

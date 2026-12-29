@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} ажурираше {event} во {calendar}",
     "Busy" : "Зафатен",
     "Personal" : "Лично",
+    "Calendars" : "Календари",
     "Notifications for calendar event updates" : "Известувања за настаните во календаот",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Добивајте известување кога некој настан од споделен календар е додаден, изменет или избришан."
 },

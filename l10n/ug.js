@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} يېڭىلانغان {event} {calendar}",
     "Busy" : "ئالدىراش",
     "Personal" : "شەخسىي",
+    "Calendars" : "كالېندار",
     "Notifications for calendar event updates" : "كالېندار ھادىسىسىنى يېڭىلاش ھەققىدىكى ئۇقتۇرۇش",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "ئورتاق كالېنداردىكى ھادىسە قوشۇلغان ، ئۆزگەرتىلگەن ياكى ئۆچۈرۈلگەندە ئۇقتۇرۇش تاپشۇرۇۋېلىڭ."
 },

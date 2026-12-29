@@ -1,5 +1,6 @@
 { "translations": {
     "Busy" : "Bận",
-    "Personal" : "Cá nhân"
+    "Personal" : "Cá nhân",
+    "Calendars" : "Lịch"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
