@@ -7,6 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} عدّل {event} في {calendar}",
     "Busy" : "مشغول",
     "Personal" : "شخصي",
+    "Calendars" : "التقاويم",
     "Notifications for calendar event updates" : "إشعارات عن تحديث في أحداث التقويم",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "سستقبل إشعاراً عن إضافة أو تعديل أو حذف حدث في تقويم مشترك."
 },

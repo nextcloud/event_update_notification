@@ -6,7 +6,10 @@
     "Busy" : "Upptagen",
     "Personal" : "Privat",
     "Calendar event updates" : "Uppdateringar kalenderhändelser",
+    "Notifications about events that other people add, change or delete in calendars you have access to." : "Aviseringar om händelser som andra lägger till, ändrar eller tar bort i kalendrar du har åtkomst till.",
+    "Notify me about calendar event updates" : "Avisera mig om uppdateringar av kalenderhändelser",
     "Calendars" : "Kalendrar",
+    "You are notified about event updates in the selected calendars." : "Du får aviseringar om uppdateringar av händelser i de valda kalendrarna.",
     "Notifications for calendar event updates" : "Aviseringar om uppdateringar av kalenderhändelser",
     "Receive a notification when an event in a shared calendar was added, modified or deleted." : "Få en avisering när en händelse i en delad kalender läggs till, ändras eller tas bort."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
