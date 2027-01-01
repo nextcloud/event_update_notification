@@ -7,7 +7,7 @@ OC.L10N.register(
     "{actor} updated {event} in {calendar}" : "{actor} uppdaterade {event} i {calendar}",
     "Busy" : "Upptagen",
     "Personal" : "Privat",
-    "Calendar event updates" : "Uppdateringar kalenderhändelser",
+    "Calendar event updates" : "Uppdateringar av kalenderhändelser",
     "Notifications about events that other people add, change or delete in calendars you have access to." : "Aviseringar om händelser som andra lägger till, ändrar eller tar bort i kalendrar du har åtkomst till.",
     "Notify me about calendar event updates" : "Avisera mig om uppdateringar av kalenderhändelser",
     "Calendars" : "Kalendrar",
